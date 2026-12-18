@@ -4,6 +4,8 @@
 - [BUGFIX] Deleting a class removes the class from its object bricks. The bricks kept the deleted class before
 - [BUGFIX] Deleting a class or running `opendxp:locale:delete-unused-tables` no longer drops tables of another class. Deleting the class `ACC` dropped tables of the class `ACC_de` before
 - [BUGFIX] Relation filters (`getBy<Field>`, `filterBy<Field>`) on classes without inheritance look up the relation table without a `UNION`, so MySQL uses a semi-join instead of checking every object of the class. A lookup on 1.2 million objects took up to 40 seconds before
+- [BUGFIX] Select options that a select field in a block or an encrypted field uses can no longer be deleted. Deleting them broke the object editor of the class before
+- [BUGFIX] Select options whose enum cannot be built are no longer stored. They broke `opendxp:deployment:classes-rebuild` before
 
 ## 1.5.9
 - [BUGFIX] Object editor, version comparison and grid export no longer expose password hashes
